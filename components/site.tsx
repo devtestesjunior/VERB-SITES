@@ -48,8 +48,8 @@ export default function Site() {
       }, { threshold: 0.14 });
       const orbScene = document.querySelector<HTMLElement>(".orb-scene");
       const orb = document.querySelector<HTMLElement>(".orb");
-      const moveX = gsap.quickTo(orb, "rotationY", { duration: 0.6, ease: "power3.out" });
-      const moveY = gsap.quickTo(orb, "rotationX", { duration: 0.6, ease: "power3.out" });
+      const moveX = gsap.quickTo(orb ?? document.body, "rotationY", { duration: 0.6, ease: "power3.out" });
+      const moveY = gsap.quickTo(orb ?? document.body, "rotationX", { duration: 0.6, ease: "power3.out" });
       const onPointer = (event: PointerEvent) => {
         if (event.pointerType === "touch" || !orbScene) return;
         const rect = orbScene.getBoundingClientRect();
