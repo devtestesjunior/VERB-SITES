@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { gsap } from "gsap";
 import { ArrowRight, ArrowUpRight, BarChart3, Code2, Layers3, Menu, Monitor, Rocket, ShieldCheck, Target, Zap, MessageCircle, X } from "lucide-react";
 
 const services = [
@@ -23,6 +24,13 @@ const projects = [
 
 export default function Site() {
   const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-copy > *", { y: 24, opacity: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" });
+      gsap.from(".orb-scene", { scale: 0.86, opacity: 0, duration: 1.1, delay: 0.25, ease: "power3.out" });
+    });
+    return () => ctx.revert();
+  }, []);
   const [status, setStatus] = useState("");
   const [form, setForm] = useState({name:"",email:"",phone:"",type:"Site profissional",message:""});
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
@@ -45,7 +53,7 @@ export default function Site() {
         <h1>Seu negócio no ar.<br/>Sua ideia transformada em <em>tecnologia.</em></h1>
         <p>Sites, sistemas e produtos digitais desenvolvidos para empresas que querem crescer.</p>
         <div className="actions"><a className="button primary" href="#contato">Solicitar um Orçamento <ArrowRight size={17}/></a><a className="button glass" href="#projetos">Ver Projetos <ArrowUpRight size={17}/></a></div>
-        <div className="proof"><b>+30 projetos entregues</b><span>Empresas que confiam na VERB SITES</span></div>
+        <div className="proof"><b>Estratégia, design e tecnologia</b><span>Uma solução digital pensada para o seu negócio</span></div>
       </div>
       <div className="orb-scene"><div className="shard s1"/><div className="shard s2"/><div className="orb"><span>V</span></div><div className="orb-glow"/></div>
     </div>
