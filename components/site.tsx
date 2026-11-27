@@ -1,0 +1,60 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowRight, ArrowUpRight, BarChart3, Code2, Layers3, Menu, Monitor, Rocket, ShieldCheck, Target, Zap, MessageCircle, X } from "lucide-react";
+
+const services = [
+  [Monitor, "Sites Profissionais", "Presença digital forte, moderna e que gera resultados."],
+  [Layers3, "Landing Pages", "Páginas de alta conversão para suas campanhas."],
+  [Code2, "Sistemas Web", "Soluções personalizadas para o seu negócio."],
+  [Zap, "MicroSaaS", "Produtos digitais prontos para escalar."]
+] as const;
+const benefits = [
+  [Rocket, "Mais Visibilidade", "Sua marca em destaque."],
+  [BarChart3, "Mais Vendas", "Páginas que convertem."],
+  [ShieldCheck, "Mais Eficiência", "Tecnologia que simplifica."],
+  [Target, "Resultados Reais", "Soluções que geram crescimento."]
+] as const;
+const projects = [
+  ["Gym Spotter", "Gestão para academias", "GYM", "gym"],
+  ["Fátima Doces", "Delivery de doces e salgados", "FÁTIMA", "sweets"],
+  ["Fortunato Store", "Loja de moda e estilo", "FORTUNATO", "fashion"]
+] as const;
+
+export default function Site() {
+  const [menu, setMenu] = useState(false);
+  const [status, setStatus] = useState("");
+  const [form, setForm] = useState({name:"",email:"",phone:"",type:"Site profissional",message:""});
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const contact = whatsapp ? `https://wa.me/${whatsapp.replace(/\\D/g,"")}` : "#contato";
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!whatsapp) { setStatus("Formulário validado. Configure NEXT_PUBLIC_WHATSAPP_NUMBER para ativar o envio."); return; }
+    const msg = `Olá! Quero um orçamento VERB SITES. Nome: ${form.name}; E-mail: ${form.email}; WhatsApp: ${form.phone}; Projeto: ${form.type}; Mensagem: ${form.message}`;
+    window.open(`${contact}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer");
+    setStatus("Solicitação preparada para envio pelo WhatsApp.");
+  }
+  return <main>
+    <header className="topbar"><a className="brand" href="#inicio"><span className="brand-mark">V</span><b>VERB <i>SITES</i></b></a>
+      <button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Abrir menu">{menu?<X/>:<Menu/>}</button>
+      <nav className={menu?"nav open":"nav"}>{[["Início","#inicio"],["Serviços","#servicos"],["Projetos","#projetos"],["Planos","#planos"],["Contato","#contato"]].map(([t,h])=><a key={t} href={h} onClick={()=>setMenu(false)}>{t}</a>)}</nav>
+      <a className="nav-cta" href={contact}><MessageCircle size={16}/> Fale conosco</a>
+    </header>
+    <section className="hero" id="inicio"><div className="architecture"/><div className="hero-inner">
+      <div className="hero-copy"><span className="eyebrow"><Zap size={14}/> SOLUÇÕES DIGITAIS PARA O SEU NEGÓCIO</span>
+        <h1>Seu negócio no ar.<br/>Sua ideia transformada em <em>tecnologia.</em></h1>
+        <p>Sites, sistemas e produtos digitais desenvolvidos para empresas que querem crescer.</p>
+        <div className="actions"><a className="button primary" href="#contato">Solicitar um Orçamento <ArrowRight size={17}/></a><a className="button glass" href="#projetos">Ver Projetos <ArrowUpRight size={17}/></a></div>
+        <div className="proof"><b>+30 projetos entregues</b><span>Empresas que confiam na VERB SITES</span></div>
+      </div>
+      <div className="orb-scene"><div className="shard s1"/><div className="shard s2"/><div className="orb"><span>V</span></div><div className="orb-glow"/></div>
+    </div>
+    <div className="service-grid" id="servicos">{services.map(([Icon,title,copy])=><a className="service-card" href="#contato" key={title}><Icon/><h3>{title}</h3><p>{copy}</p><ArrowRight className="card-arrow"/></a>)}</div></section>
+    <section className="benefits">{benefits.map(([Icon,title,copy])=><div key={title}><Icon/><b>{title}</b><span>{copy}</span></div>)}</section>
+    <section className="section" id="projetos"><div className="section-head"><span>PORTFÓLIO</span><h2>Projetos em <em>Destaque</em></h2><p>Conheça alguns dos projetos desenvolvidos pela VERB SITES.</p></div><div className="projects">{projects.map(([name,desc,label,kind])=><article className="project" key={name}><div className={`laptop ${kind}`}><div className="screen"><small>VERB SITES / CASE</small><strong>{label}</strong><span>{desc}</span><i/></div></div><h3>{name}</h3><p>{desc}</p></article>)}</div></section>
+    <section className="section plans" id="planos"><div className="section-head"><span>SOLUÇÕES SOB MEDIDA</span><h2>O próximo passo da sua <em>empresa.</em></h2><p>Escolha o ponto de partida. A solução é desenhada para sua necessidade.</p></div><div className="plan-grid">{[["Projeto Essencial","Presença digital profissional para começar com força."],["Projeto Profissional","Experiência completa para marcas que querem crescer."],["Solução Personalizada","Sistemas e produtos digitais sob medida."]].map(([t,d],i)=><article className={i===1?"plan featured":"plan"} key={t}><small>0{i+1}</small><h3>{t}</h3><p>{d}</p><b>Sob consulta</b><a href="#contato">Solicitar proposta <ArrowRight size={16}/></a></article>)}</div></section>
+    <section className="contact-banner"><div><span>SEU PRÓXIMO PROJETO COMEÇA AQUI</span><h2>Vamos tirar o seu projeto do papel?</h2><p>Transformamos sua ideia em uma solução digital moderna, segura e pronta para crescer.</p></div><a className="button white" href={contact}>Falar com um especialista <ArrowRight size={17}/></a></section>
+    <section className="section contact" id="contato"><div className="section-head"><span>FALE COM A GENTE</span><h2>Vamos conversar sobre sua ideia.</h2><p>Conte um pouco sobre o que você precisa.</p></div><form onSubmit={submit}><label>Seu nome<input required value={form.name} onChange={e=>setForm({...form,name:e.target.value})}/></label><label>Seu e-mail<input required type="email" value={form.email} onChange={e=>setForm({...form,email:e.target.value})}/></label><label>WhatsApp<input value={form.phone} onChange={e=>setForm({...form,phone:e.target.value})}/></label><label>Tipo de projeto<select value={form.type} onChange={e=>setForm({...form,type:e.target.value})}><option>Site profissional</option><option>Landing page</option><option>Sistema web</option><option>MicroSaaS</option><option>Outro</option></select></label><label className="wide">Conte sobre seu projeto<textarea required rows={4} value={form.message} onChange={e=>setForm({...form,message:e.target.value})}/></label><button className="button primary" type="submit">Enviar solicitação <ArrowRight size={17}/></button>{status&&<p role="status" className="status">{status}</p>}</form></section>
+    <footer><a className="brand" href="#inicio"><span className="brand-mark">V</span><b>VERB <i>SITES</i></b></a><p>Transformando ideias em experiências digitais.</p><small>© {new Date().getFullYear()} VERB SITES. Todos os direitos reservados.</small></footer>
+  </main>;
+}
