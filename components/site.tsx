@@ -33,7 +33,7 @@ export default function Site() {
   }, []);
   const [status, setStatus] = useState("");
   const [form, setForm] = useState({name:"",email:"",phone:"",type:"Site profissional",message:""});
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "5545998379377";
   const contact = whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g,"")}` : "#contato";
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
