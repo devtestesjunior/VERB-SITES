@@ -34,7 +34,7 @@ export default function Site() {
   const [status, setStatus] = useState("");
   const [form, setForm] = useState({name:"",email:"",phone:"",type:"Site profissional",message:""});
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-  const contact = whatsapp ? `https://wa.me/${whatsapp.replace(/\\D/g,"")}` : "#contato";
+  const contact = whatsapp ? `https://wa.me/${whatsapp.replace(/\D/g,"")}` : "#contato";
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!whatsapp) { setStatus("Formulário validado. Configure NEXT_PUBLIC_WHATSAPP_NUMBER para ativar o envio."); return; }
